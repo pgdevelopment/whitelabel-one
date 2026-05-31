@@ -1,0 +1,13 @@
+---
+import { siteConfig } from '../config/site.ts';
+---
+<footer class="border-t border-cream-dark py-8">
+  <div class="container-site flex flex-col items-center justify-between gap-6 text-sm text-muted md:flex-row">
+    <p>{siteConfig.footer.legal}</p>
+    <nav class="flex flex-wrap justify-center gap-5" aria-label={siteConfig.ui.footerNavLabel}>
+      {siteConfig.nav.map((item) => <a href={item.href} class="transition-colors hover:text-terra">{item.label}</a>)}
+      {siteConfig.footer.links.map((item) => <a href={item.href} class="transition-colors hover:text-terra">{item.label}</a>)}
+    </nav>
+    <span class="rounded-full bg-cream-dark px-4 py-2">{siteConfig.footer.badge}</span>
+  </div>
+</footer>

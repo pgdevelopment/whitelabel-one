@@ -1,0 +1,22 @@
+---
+import { siteConfig } from '../config/site.ts';
+import type { ServiceIcon } from '../config/types';
+const servicesLabel = siteConfig.nav.find((item) => item.href === '/#services')?.label ?? '';
+const icon = (name: ServiceIcon) => ({
+  renovation: '<path d="M5 19 19 5m-2-2 4 4-3 3-4-4 3-3ZM4 20l5-1 10-10-4-4L5 15l-1 5Z"/>',
+  plumbing: '<path d="M14 7 9 2 6 5l5 5m3-3 5 5-7 7a4 4 0 0 1-6-5l7-7Zm-6 12 3 3"/>',
+  electrical: '<path d="M13 2 4 14h7l-1 8 10-13h-7l0-7Z"/>',
+  drywall: '<path d="M4 7h16M4 12h16M4 17h16M7 4v16M17 4v16"/>',
+}[name]);
+---
+<section id="services" class="py-24 md:py-32">
+  <div class="container-site">
+    <div class="reveal"><p class="eyebrow">— {servicesLabel}</p><h2 class="section-title">{siteConfig.hero.ctaSecondary.label}</h2></div>
+    <div class="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {siteConfig.services.map((service, index) => <article class={`group rounded-3xl bg-cream-dark p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg reveal reveal-delay-${index + 1}`}>
+        <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-cream p-3 transition-colors group-hover:bg-terra-light"><svg class="h-7 w-7 text-anthracite transition-colors group-hover:text-terra" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={icon(service.icon)} /></div>
+        <h3 class="mt-5 font-syne text-lg font-bold">{service.title}</h3><p class="mt-2 text-sm leading-relaxed text-muted">{service.description}</p>
+      </article>)}
+    </div>
+  </div>
+</section>

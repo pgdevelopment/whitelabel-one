@@ -1,0 +1,36 @@
+---
+import { siteConfig } from '../config/site.ts';
+const lines = siteConfig.hero.headline.split('\n');
+---
+<section id="hero" class="relative flex min-h-screen items-center overflow-hidden pt-20">
+  <div class="absolute inset-0 opacity-[0.035]" style="background-image: radial-gradient(circle, #1E1E1E 1px, transparent 1px); background-size: 28px 28px;" aria-hidden="true"></div>
+  <div class="absolute -right-32 -top-24 h-96 w-96 rounded-full bg-terra-light opacity-30 blur-3xl" aria-hidden="true"></div>
+  <div class="container-site relative grid items-center gap-16 md:grid-cols-2">
+    <div class="reveal">
+      <p class="mb-6 inline-flex items-center gap-2 rounded-full bg-cream-dark px-4 py-2 text-xs font-medium uppercase tracking-widest text-muted"><span class="h-2 w-2 rounded-full bg-terra"></span>{siteConfig.tagline}</p>
+      <h1 class="font-syne text-6xl font-bold leading-[1.05] tracking-tight text-anthracite lg:text-7xl">
+        {lines.map((line, index) => <><span class={index === siteConfig.hero.highlightedLineIndex ? 'text-terra' : ''}>{line}</span><br /></>)}
+      </h1>
+      <p class="mt-8 max-w-[60ch] text-lg leading-relaxed text-muted">{siteConfig.hero.subline}</p>
+      <div class="mt-10 flex flex-wrap gap-4">
+        <a class="btn btn-primary" href={siteConfig.hero.ctaPrimary.href}>{siteConfig.hero.ctaPrimary.label}</a>
+        <a class="btn btn-ghost" href={siteConfig.hero.ctaSecondary.href}>{siteConfig.hero.ctaSecondary.label}<span class="ml-2">→</span></a>
+      </div>
+      <div class="mt-8 flex flex-wrap items-center gap-3 text-sm text-muted">
+        <span class="inline-flex items-center gap-2 text-anthracite"><svg class="h-4 w-4 text-terra" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1L12 2Z"/></svg>{siteConfig.rating} / {siteConfig.reviewCount}</span>{siteConfig.hero.facts.length > 0 && <span>·</span>}
+        {siteConfig.hero.facts.map((fact, index) => <><span>{fact.value} {fact.label}</span>{index < siteConfig.hero.facts.length - 1 && <span>·</span>}</>)}
+      </div>
+    </div>
+    <div class="relative hidden md:block reveal reveal-delay-1">
+      <div class="aspect-[4/5] rounded-4xl bg-cream-dark p-10">
+        <svg class="h-full w-full text-muted/40" viewBox="0 0 320 400" fill="none" aria-hidden="true"><path d="M70 280V132l90-62 90 62v148" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><path d="M115 280v-85h90v85M92 320h136M120 105l96 96M210 90l28-28 42 42-28 28" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="absolute -left-6 top-8 rounded-3xl bg-terra p-6 text-cream"><strong class="font-syne text-4xl">{siteConfig.projectsCompleted}+</strong><p class="text-sm opacity-90">{siteConfig.hero.projectsCompletedLabel}</p></div>
+      <div class="absolute -bottom-6 -left-6 w-72 rounded-3xl bg-cream p-6 shadow-lg">
+        <p class="text-xs uppercase tracking-widest text-muted">{siteConfig.hero.currentProject.label}</p>
+        <div class="mt-3 h-2 rounded-full bg-cream-dark"><div class="h-full rounded-full bg-terra" style={`width:${siteConfig.hero.currentProject.progress}%`}></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-xs uppercase tracking-widest text-muted md:flex"><span>{siteConfig.ui.scrollLabel}</span><span class="h-12 w-px overflow-hidden bg-cream-dark"><span class="block h-full w-full origin-top bg-terra" style="animation: scrollLine 1.8s infinite"></span></span></div>
+</section>

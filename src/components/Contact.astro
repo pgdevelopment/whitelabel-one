@@ -1,0 +1,31 @@
+---
+import { siteConfig } from '../config/site.ts';
+const contactLabel = siteConfig.nav.find((item) => item.href === '/#contact')?.label ?? '';
+const rows = [
+  { label: siteConfig.address.street, value: `${siteConfig.address.zip} ${siteConfig.address.city}, ${siteConfig.address.country}`, icon: 'M12 21s7-5.3 7-11a7 7 0 1 0-14 0c0 5.7 7 11 7 11Zm0-8a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z' },
+  { label: siteConfig.phone, value: '', icon: 'M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2.1Z' },
+  { label: siteConfig.email, value: '', icon: 'M4 4h16v16H4V4Zm0 3 8 6 8-6' },
+];
+---
+<section id="contact" class="py-24 md:py-32">
+  <div class="container-site grid gap-16 md:grid-cols-[1fr_1.4fr]">
+    <div class="reveal"><p class="eyebrow">— {contactLabel}</p><h2 class="section-title">{siteConfig.hero.ctaPrimary.label}</h2>
+      <address class="mt-10 space-y-6 not-italic">
+        {rows.map((row) => <div class="flex gap-4"><svg class="mt-1 h-5 w-5 shrink-0 text-terra" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d={row.icon}/></svg><p><span class="block text-sm font-medium text-anthracite">{row.label}</span>{row.value && <span class="block text-sm text-muted">{row.value}</span>}</p></div>)}
+        <div class="flex gap-4"><svg class="mt-1 h-5 w-5 shrink-0 text-terra" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><table class="text-sm"><tbody><tr><td class="pr-6 font-medium text-anthracite">{siteConfig.hours.days}</td><td class="text-muted">{siteConfig.hours.open}–{siteConfig.hours.close}</td></tr></tbody></table></div>
+      </address>
+    </div>
+    <form id="contact-form" class="reveal reveal-delay-1 rounded-3xl bg-cream p-2 md:p-0" data-success={siteConfig.contactSection.form.successMessage} data-error={siteConfig.contactSection.form.errorMessage}>
+      <input class="hidden" type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
+      <div class="grid gap-4 sm:grid-cols-2"><input required name="name" placeholder={siteConfig.contactSection.form.namePlaceholder} class="rounded-2xl border-0 bg-cream-dark px-5 py-4 text-sm outline-none focus:ring-2 focus:ring-terra" /><input required type="email" name="email" placeholder={siteConfig.contactSection.form.emailPlaceholder} class="rounded-2xl border-0 bg-cream-dark px-5 py-4 text-sm outline-none focus:ring-2 focus:ring-terra" /></div>
+      <input name="phone" placeholder={siteConfig.contactSection.form.phonePlaceholder} class="mt-4 w-full rounded-2xl border-0 bg-cream-dark px-5 py-4 text-sm outline-none focus:ring-2 focus:ring-terra" />
+      <textarea required name="message" rows="4" placeholder={siteConfig.contactSection.form.messagePlaceholder} class="mt-4 w-full rounded-2xl border-0 bg-cream-dark px-5 py-4 text-sm outline-none focus:ring-2 focus:ring-terra"></textarea>
+      <button class="mt-4 w-full rounded-full bg-terra px-8 py-4 font-medium text-cream transition-colors hover:bg-terra-dark" type="submit"><span data-label>{siteConfig.hero.ctaPrimary.label}</span><span data-spinner class="hidden">{siteConfig.contactSection.form.sendingLabel}</span></button>
+      <p data-status class="mt-4 text-sm text-muted" role="status"></p>
+    </form>
+  </div>
+</section>
+<script is:inline>
+  const form=document.querySelector('#contact-form');
+  form?.addEventListener('submit',async(e)=>{e.preventDefault();const status=form.querySelector('[data-status]'),label=form.querySelector('[data-label]'),spin=form.querySelector('[data-spinner]');label.classList.add('hidden');spin.classList.remove('hidden');status.textContent='';try{const r=await fetch('/api/contact',{method:'POST',body:new FormData(form)});if(!r.ok)throw new Error();form.reset();status.textContent=form.dataset.success||'';status.style.color='#1E1E1E'}catch{status.textContent=form.dataset.error||'';status.style.color='#A85A3C'}finally{label.classList.remove('hidden');spin.classList.add('hidden')}});
+</script>

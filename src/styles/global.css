@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-cream font-sans text-anthracite antialiased; }
+  ::selection { @apply bg-terra-light text-anthracite; }
+}
+
+@layer components {
+  .container-site { @apply mx-auto max-w-6xl px-6 md:px-8; }
+  .eyebrow { @apply mb-4 inline-flex rounded-full text-xs font-medium uppercase tracking-widest text-terra; }
+  .section-title { @apply max-w-[480px] font-syne text-4xl font-bold leading-tight tracking-tight text-anthracite md:text-5xl; }
+  .btn { @apply inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-medium transition-colors; }
+  .btn-primary { @apply bg-terra text-cream hover:bg-terra-dark; }
+  .btn-ghost { @apply border border-cream-dark text-anthracite hover:border-terra hover:text-terra; }
+  .legal-content a { @apply text-terra-dark underline underline-offset-4 hover:text-terra; }
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .65s cubic-bezier(.22,1,.36,1), transform .65s cubic-bezier(.22,1,.36,1); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 100ms; }
+  .reveal-delay-2 { transition-delay: 200ms; }
+  .reveal-delay-3 { transition-delay: 300ms; }
+  .reveal-delay-4 { transition-delay: 400ms; }
+}
+
+@keyframes scrollLine { 0% { transform: scaleY(0); transform-origin: top; } 45% { transform: scaleY(1); transform-origin: top; } 46% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }

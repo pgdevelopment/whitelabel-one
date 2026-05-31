@@ -1,0 +1,24 @@
+---
+import { siteConfig } from '../config/site.ts';
+---
+<header data-header class="fixed inset-x-0 top-0 z-50 transition-all duration-300 [&.is-scrolled]:border-b [&.is-scrolled]:border-cream-dark [&.is-scrolled]:bg-cream/90 [&.is-scrolled]:backdrop-blur-md">
+  <div class="container-site flex h-20 items-center justify-between">
+    <a href="/#hero" class="font-syne text-xl font-bold tracking-tight">{siteConfig.shortName}</a>
+    <nav class="hidden items-center gap-8 md:flex" aria-label={siteConfig.ui.primaryNavLabel}>
+      {siteConfig.nav.map((item) => <a class="text-sm font-medium text-muted transition-colors hover:text-terra" href={item.href}>{item.label}</a>)}
+    </nav>
+    <a class="hidden rounded-full bg-anthracite px-5 py-2.5 text-sm font-medium text-cream transition-colors hover:bg-terra md:inline-flex" href={siteConfig.hero.ctaPrimary.href}>{siteConfig.hero.ctaPrimary.label}</a>
+    <label class="group relative z-50 flex h-10 w-10 cursor-pointer flex-col items-center justify-center gap-1.5 md:hidden" aria-label={siteConfig.ui.mobileMenuLabel}>
+      <input class="peer sr-only" type="checkbox" />
+      <span class="h-0.5 w-6 bg-anthracite transition peer-checked:translate-y-2 peer-checked:rotate-45"></span>
+      <span class="h-0.5 w-6 bg-anthracite transition peer-checked:opacity-0"></span>
+      <span class="h-0.5 w-6 bg-anthracite transition peer-checked:-translate-y-2 peer-checked:-rotate-45"></span>
+      <span class="pointer-events-none fixed inset-x-6 top-20 hidden rounded-3xl bg-cream-dark p-6 shadow-sm peer-checked:pointer-events-auto peer-checked:block">
+        <span class="flex flex-col gap-4">
+          {siteConfig.nav.map((item) => <a class="text-base font-medium text-anthracite" href={item.href}>{item.label}</a>)}
+          <a class="rounded-full bg-anthracite px-5 py-3 text-center text-sm font-medium text-cream" href={siteConfig.hero.ctaPrimary.href}>{siteConfig.hero.ctaPrimary.label}</a>
+        </span>
+      </span>
+    </label>
+  </div>
+</header>

@@ -1,0 +1,66 @@
+---
+import '../styles/global.css';
+import { siteConfig } from '../config/site.ts';
+
+const title = `${siteConfig.name} | ${siteConfig.tagline}`;
+const ogImageUrl = new URL(siteConfig.ogImage, siteConfig.url).toString();
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: siteConfig.name,
+  description: siteConfig.description,
+  url: siteConfig.url,
+  image: ogImageUrl,
+  telephone: siteConfig.phone,
+  email: siteConfig.email,
+  priceRange: siteConfig.priceRange,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: siteConfig.address.street,
+    addressLocality: siteConfig.address.city,
+    postalCode: siteConfig.address.zip,
+    addressCountry: siteConfig.address.countryCode,
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: siteConfig.geo.lat, longitude: siteConfig.geo.lng },
+  openingHours: siteConfig.hours.schema,
+  aggregateRating: { '@type': 'AggregateRating', ratingValue: siteConfig.rating, reviewCount: siteConfig.reviewCount },
+};
+---
+<!doctype html>
+<html lang={siteConfig.locale.split('_')[0]}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={siteConfig.description} />
+    <link rel="canonical" href={siteConfig.url} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={siteConfig.description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:url" content={siteConfig.url} />
+    <meta property="og:locale" content={siteConfig.locale} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={siteConfig.description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    {siteConfig.twitterHandle && <meta name="twitter:site" content={siteConfig.twitterHandle} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body>
+    <slot />
+    <script is:inline>
+      const header=document.querySelector('[data-header]');
+      const onScroll=()=>header?.classList.toggle('is-scrolled',window.scrollY>10);
+      onScroll();addEventListener('scroll',onScroll,{passive:true});
+      const io=new IntersectionObserver((entries)=>entries.forEach((e)=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.15});
+      document.querySelectorAll('.reveal').forEach((el)=>io.observe(el));
+    </script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { siteConfig } from '../config/site.ts';
+const pageTitle = siteConfig.footer.links.find((item) => item.href === '/impressum')?.label ?? '';
+---
+<Layout>
+  <Header />
+  <main class="container-site min-h-[70vh] pb-20 pt-32">
+    <h1 class="section-title">{pageTitle}</h1>
+    {siteConfig.legalPages.impressumHtml && (
+      <div class="legal-content mt-10 max-w-3xl space-y-5 text-muted" set:html={siteConfig.legalPages.impressumHtml} />
+    )}
+  </main>
+  <Footer />
+</Layout>

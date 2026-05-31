@@ -1,0 +1,102 @@
+import type { SiteConfig } from './types';
+
+export const siteConfig: SiteConfig = {
+  name: 'Hartmann & Söhne Handwerk GmbH',
+  shortName: 'Hartmann Handwerk',
+  tagline: 'Mit Präzision gebaut. Für die Zukunft gemacht.',
+  description: 'Ihr zuverlässiger Handwerksbetrieb in München. Professionelle Leistungen für Renovierung, Sanitär, Elektro und Trockenbau. Fordern Sie noch heute ein kostenloses Angebot an.',
+  founded: 2008,
+  employees: 12,
+  projectsCompleted: 340,
+  rating: 4.9,
+  reviewCount: 180,
+  url: 'https://hartmann-handwerk.de',
+  email: 'kontakt@hartmann-handwerk.de',
+  phone: '+49 89 4521 8830',
+  address: { street: 'Rosenheimer Str. 47', city: 'München', zip: '81669', country: 'Deutschland', countryCode: 'DE' },
+  geo: { lat: 48.1256, lng: 11.5993 },
+  hours: { days: 'Mo-Fr', open: '07:30', close: '17:00', schema: 'Mo-Fr 07:30-17:00' },
+  ogImage: '/og-image.jpg',
+  twitterHandle: '',
+  locale: 'de_DE',
+  priceRange: '€€',
+  nav: [
+    { label: 'Leistungen', href: '/#services' },
+    { label: 'Kundenstimmen', href: '/#testimonials' },
+    { label: 'Über uns', href: '/#about' },
+    { label: 'Kontakt', href: '/#contact' },
+  ],
+  hero: {
+    headline: 'Mit Präzision\ngebaut.\nIhre Zukunft.',
+    highlightedLineIndex: 1,
+    subline: 'Von der Renovierung bis zur Elektroinstallation: Wir liefern zuverlässiges Handwerk, saubere Ausführung und transparente Preise. Keine Überraschungen, nur Ergebnisse.',
+    ctaPrimary: { label: 'Kostenloses Angebot anfragen', href: '/#contact' },
+    ctaSecondary: { label: 'Unsere Leistungen', href: '/#services' },
+    currentProject: { label: 'Renovierung · Schwabing', progress: 75 },
+    projectsCompletedLabel: 'Abgeschlossene Projekte',
+    facts: [
+      { value: '15+', label: 'Jahre Erfahrung' },
+      { value: '12', label: 'zertifizierte Fachkräfte' },
+    ],
+  },
+  testimonialsSection: {
+    headline: '4,9 Sterne von 180 Kunden',
+  },
+  services: [
+    { icon: 'renovation', title: 'Renovierung & Innenausbau', description: 'Komplette Innenrenovierungen: Fliesen, Bodenbeläge, Putzarbeiten und Schreinerarbeiten, zuverlässig nach Zeitplan umgesetzt.' },
+    { icon: 'plumbing', title: 'Sanitär & Installation', description: 'Badinstallationen, Rohrreparaturen und komplette Sanitärmontage für Neubau, Umbau und Modernisierung.' },
+    { icon: 'electrical', title: 'Elektroinstallation', description: 'Zertifizierte Elektroarbeiten inklusive Smart-Home-Verkabelung, Verteilererneuerung und Sicherheitsprüfungen.' },
+    { icon: 'drywall', title: 'Trockenbau & Dämmung', description: 'Trennwände, Deckensysteme sowie Wärme- und Schalldämmung nach modernen Energiestandards.' },
+  ],
+  testimonials: [
+    { quote: 'Die Badsanierung war zwei Tage früher fertig als geplant und die Fliesenarbeiten sind absolut makellos. Wir würden Hartmann jederzeit wieder beauftragen.', author: 'Sabine K.', location: 'Schwabing' },
+    { quote: 'Professionelles Team, fairer Preis und alles sauber hinterlassen. Hartmann hat unsere gesamte Wohnung neu verkabelt und war an einem Tag fertig.', author: 'Markus T.', location: 'Maxvorstadt' },
+    { quote: 'Wir haben bereits drei Projekte mit Hartmann umgesetzt: Küchenausbau, neue Böden und Dämmung. Jedes Mal durchgehend hervorragend.', author: 'Dr. Petra Vogt', location: 'Bogenhausen' },
+  ],
+  contactSection: {
+    form: {
+      namePlaceholder: 'Name',
+      emailPlaceholder: 'E-Mail',
+      phonePlaceholder: 'Telefon optional',
+      messagePlaceholder: 'Nachricht',
+      sendingLabel: 'Wird gesendet…',
+      successMessage: 'Vielen Dank. Ihre Nachricht wurde gesendet.',
+      errorMessage: 'Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.',
+    },
+    email: {
+      subjectPrefix: 'Neue Website-Anfrage von',
+      nameLabel: 'Name',
+      emailLabel: 'E-Mail',
+      phoneLabel: 'Telefon',
+      phoneFallback: 'Nicht angegeben',
+      missingFieldsError: 'Pflichtfelder fehlen',
+      smtpConfigError: 'SMTP ist nicht konfiguriert',
+    },
+  },
+  about: {
+    body: 'Seit 2008 ist Hartmann & Söhne der verlässliche Partner in München für Bau- und Handwerksarbeiten im privaten und gewerblichen Bereich. Gegründet von Handwerksmeister Klaus Hartmann verbindet unser Team aus 12 zertifizierten Fachkräften klassische Präzision mit modernen Materialien und Methoden. Wir stehen für transparente Preise, saubere Baustellen und Arbeit, die langfristig überzeugt. Jedes Projekt, ob groß oder klein, erhält die gleiche Aufmerksamkeit fürs Detail.',
+    stats: [
+      { value: '340+', label: 'Abgeschlossene Projekte' },
+      { value: '15+', label: 'Jahre Erfahrung' },
+      { value: '12', label: 'Fachkräfte' },
+    ],
+  },
+  legalPages: {
+    impressumHtml: '<p>Das Impressum für diese Demo findest du unter <a href="https://patrickgruber.dev/impressum">patrickgruber.dev/impressum</a>.</p>',
+    datenschutzHtml: '<p>Die Datenschutzerklärung für diese Demo findest du unter <a href="https://patrickgruber.dev/datenschutz">patrickgruber.dev/datenschutz</a>.</p>',
+  },
+  footer: {
+    badge: 'Aus München',
+    legal: '© 2025 Hartmann & Söhne Handwerk GmbH. Alle Rechte vorbehalten.',
+    links: [
+      { label: 'Datenschutz', href: '/datenschutz' },
+      { label: 'Impressum', href: '/impressum' },
+    ],
+  },
+  ui: {
+    primaryNavLabel: 'Hauptnavigation',
+    footerNavLabel: 'Fußnavigation',
+    mobileMenuLabel: 'Menü öffnen',
+    scrollLabel: 'Scrollen',
+  },
+};

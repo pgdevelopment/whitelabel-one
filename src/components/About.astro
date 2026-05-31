@@ -1,0 +1,12 @@
+---
+import { siteConfig } from '../config/site.ts';
+const aboutLabel = siteConfig.nav.find((item) => item.href === '/#about')?.label ?? '';
+---
+<section id="about" class="py-24 md:py-32">
+  <div class="container-site grid items-center gap-16 md:grid-cols-2">
+    <div class="reveal"><p class="eyebrow">— {aboutLabel}</p><h2 class="section-title">{siteConfig.name}</h2><p class="mt-8 max-w-[60ch] text-base leading-relaxed text-muted">{siteConfig.about.body}</p>
+      <div class="mt-10 grid grid-cols-3 gap-4">{siteConfig.about.stats.map((stat) => <div><strong class="font-syne text-4xl font-bold text-terra">{stat.value}</strong><p class="mt-1 text-sm text-muted">{stat.label}</p></div>)}</div>
+    </div>
+    <figure class="reveal reveal-delay-1"><div class="aspect-square overflow-hidden rounded-4xl bg-cream-dark p-12"><svg class="h-full w-full text-muted/40" viewBox="0 0 300 300" fill="none" aria-hidden="true"><path d="M55 165 150 85l95 80v70H55v-70Z" stroke="currentColor" stroke-width="12" stroke-linejoin="round"/><path d="M125 235v-65h50v65M88 90l42 42M98 80l42 42M202 88l-62 62" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg></div><figcaption class="mt-4 text-center text-sm text-muted">{siteConfig.tagline}</figcaption></figure>
+  </div>
+</section>
